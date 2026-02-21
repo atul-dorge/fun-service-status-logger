@@ -1,0 +1,8 @@
+fun-status-venv/
+__pycache__/
+*.py[cod]
+.git/
+credentials.json
+token.json
+*.log
+.DS_Store

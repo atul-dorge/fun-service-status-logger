@@ -1,0 +1,45 @@
+{
+  "gmail": {
+    "credentials_file": "credentials.json",
+    "token_file": "token.json",
+    "scopes": ["https://www.googleapis.com/auth/gmail.modify"]
+  },
+  "polling_interval_seconds": 60,
+  "services": [
+    {
+      "id": "openai-errors",
+      "label": "openai-errors",
+      "service_name": "OpenAI",
+      "parser": {
+        "type": "json",
+        "body_identifier": "json",
+        "json_path": "$.status_update"
+      },
+      "fields": {
+        "title": "$.title",
+        "description": "$.description",
+        "published": "$.published",
+        "source": "$.source"
+      },
+      "output_format": "[{published}] Product: {extracted_components} - Status: {extracted_status}",
+      "component_extraction": {
+        "enabled": true,
+        "pattern": "Affected components\\s*\\n+((?:[^\\n]+\\n?)+)",
+        "status_pattern": "Status:\\s*([^\\n]+)"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "type": "terminal",
+      "enabled": true,
+      "output_format": "[{published}] Product: {extracted_components} - Status: {extracted_status}"
+    },
+    {
+      "type": "web",
+      "enabled": true,
+      "port": 8080,
+      "host": "0.0.0.0"
+    }
+  ]
+}
